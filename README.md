@@ -33,15 +33,15 @@ El primer perfil orienta dónde verificar la dotación efectiva y el acceso a lo
 
 ## Reproducir en Databricks
 
-1. Abre el repositorio como carpeta de Git de Databricks o importa el notebook y carga el archivo de cartografía. Usa cómputo compatible con **Unity Catalog Volumes**. Las primeras celdas instalan las versiones de las bibliotecas empleadas en la ejecución de referencia.
-2. Coloca en un volumen con permisos de lectura los mismos insumos del análisis:
+1. [Descarga el ZIP con los datasets de 2018–2023](https://raw.githubusercontent.com/sebastiancieza27102021-dot/vulnerabilidad-sanitaria-distrital-peru/datos-2018-2023/datasets-pagd-2018-2023.zip). Descomprímelo y carga su contenido en la raíz de un volumen de Unity Catalog. Conserva los nombres y las carpetas que vienen en el ZIP.
 
    | Fuente | Ruta relativa al volumen |
    |---|---|
-   | [SINADEF, Ministerio de Salud](https://www.datosabiertos.gob.pe/dataset/informaci%C3%B3n-de-fallecidos-del-sistema-inform%C3%A1tico-nacional-de-defunciones-sinadef-1) | `fallecidos_sinadef (2).csv`, extracción usada en el proyecto |
+   | SINADEF, Ministerio de Salud | `fallecidos_sinadef (2).csv`, con registros cuyo año va de 2018 a 2023 |
    | SUSALUD, reportes mensuales de recursos por IPRESS | `SUSALUD/{año}/`, con los CSV mensuales de 2018 a 2023 |
    | [INEI, proyecciones distritales de población](https://www.gob.pe/institucion/inei/informes-publicaciones/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2025) | `Datos INEI/poblacion_distrital_2018_2026.xlsx` |
 
-   El cálculo requiere las extracciones de origen con la estructura y el periodo esperados. Los archivos sanitarios de origen se cargan en el volumen de Databricks.
+   Los registros de 2017 quedaron fuera del paquete. El Excel original del INEI incluye proyecciones hasta 2026, de las que el notebook usa 2018–2023.
+2. Abre el repositorio como carpeta de Git de Databricks o importa el notebook y carga el archivo de cartografía. Usa cómputo compatible con **Unity Catalog Volumes**. Las primeras celdas instalan las versiones de las bibliotecas empleadas en la ejecución de referencia.
 3. Configura `raiz_datos` con la ruta del volumen. Si Databricks no encuentra el JSON de cartografía junto al notebook, indica su ruta absoluta en `ruta_cartografia`. Puedes ajustar `ruta_resultados` a una carpeta con permisos de escritura. Por defecto, guarda las salidas en `Resultados_Proyecto_Publicacion_2018_2023/` dentro del volumen de datos.
 4. Ejecuta las celdas en orden. Los resultados principales son `seleccion_paso_a_paso.csv`, `distritos_clasificados.csv`, `perfiles_lectura_gerencial.csv`, `04_mapa_distrital_peru.png` y `resumen_resultados.json`.
