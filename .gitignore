@@ -1,0 +1,8 @@
+/.ipynb_checkpoints/
+/Datos INEI/
+/SUSALUD/
+/Resultados_Proyecto_*/
+*.csv
+*.xlsx
+*.parquet
+*.joblib
